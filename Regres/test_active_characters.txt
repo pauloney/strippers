@@ -1,0 +1,10 @@
+
+
+Mr. Smith and Fig. 2 should have ordinary spaces.
+
+In math, this should also normalize:
+
+
+Escaped tilde command should not be treated as active character:
+\~{a}
+

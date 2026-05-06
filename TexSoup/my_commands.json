@@ -1,0 +1,53 @@
+{
+  "_comment": "User override file for texsoup_extract.py",
+  "_usage":   "python3 texsoup_extract.py paper.tex --cmd-table my_commands.json --env-table my_environments.json",
+
+  "_actions": {
+    "skip":        "Remove command and ALL its arguments",
+    "skip_args":   "Remove command and ALL its arguments (alias)",
+    "recurse":     "Remove command wrapper, keep all content",
+    "arg:0":       "Keep FIRST brace argument, discard the rest",
+    "arg:1":       "Keep SECOND brace argument, discard the rest",
+    "arg:2":       "Keep THIRD brace argument, discard the rest",
+    "last":        "Keep LAST brace argument, discard all others",
+    "skip:1":      "Discard first argument, keep remaining",
+    "skip:2":      "Discard first two arguments, keep remaining",
+    "marker:[X]":  "Replace command with the literal text [X]",
+    "text:X":      "Replace command with the literal string X",
+    "space":       "Replace command with a single space",
+    "newline":     "Replace command with a newline",
+    "para":        "Replace command with a paragraph break"
+  },
+
+  "_examples_explained": {
+    "\\textcolor{red}{text}":              "arg:1 or last  ->  text",
+    "\\nomenclaturepr{a}{b}{the text}":   "last           ->  the text",
+    "\\nomenclaturesol{a}{b}{the text}":   "last           ->  the text",
+    "\\fcolorbox{fc}{bg}{text}":          "skip:2         ->  text",
+    "\\todo{note}":                        "skip           ->  (nothing)",
+    "\\myemph{word}":                      "arg:0          ->  word",
+    "\\abbrev{SHORT}{Long Form}":          "arg:1          ->  Long Form",
+    "\\dual{original}{translation}":       "arg:0          ->  original"
+  },
+
+  "_instructions": [
+    "1. Remove this _comment, _usage, _actions, _examples_explained, and _instructions block before using.",
+    "2. Add one entry per command you want to override.",
+    "3. The key is the command name WITHOUT the leading backslash.",
+    "4. Commands in _DECOMMAND_KEEP / _DECOMMAND_DROP (footnote, textcite, etc.)",
+    "   are handled before TexSoup and cannot be overridden here — edit the",
+    "   _DECOMMAND_KEEP and _DECOMMAND_DROP sets in the source instead.",
+    "5. Supply this file with:  --cmd-table my_commands.json"
+  ],
+
+  "nomenclaturepr":   "last",
+  "textcolor":        "last",
+  "colorbox":         "last",
+  "fcolorbox":        "skip:2",
+
+  "_your_commands_below": "----",
+
+  "mycommand":        "arg:0",
+  "myabbrev":         "arg:1",
+  "myhighlight":      "last"
+}

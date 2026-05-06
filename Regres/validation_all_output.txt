@@ -1,0 +1,53 @@
+CMD: perl validate_replace_commands.pl
+EXIT: 0
+STDOUT:
+Wrote:
+  test_replace_commands.filtered.tex
+  test_replace_commands.txt
+  test_replace_commands.mat
+[PASS] \quad removed
+[PASS] \qquad removed
+[PASS] \, removed
+[PASS] \: removed
+[PASS] \; removed
+[PASS] \! removed
+[PASS] \quad became whitespace in text
+[PASS] \qquad became extra whitespace in text
+[PASS] \quad became whitespace in math
+[PASS] \qquad became extra whitespace in math
+[PASS] \quad became whitespace in display math
+[PASS] \qquad became extra whitespace in display math
+[PASS] \textbf inside math routed to txt
+[PASS] \textbf content not kept in mat
+[PASS] surrounding math preserved
+All replacement-command checks passed.
+
+STDERR:
+
+
+CMD: perl validate_active_characters.pl
+EXIT: 0
+STDOUT:
+Wrote:
+  test_active_characters.filtered.tex
+  test_active_characters.txt
+  test_active_characters.mat
+[PASS] ~ normalized to space in text
+[PASS] ~ normalized to space before number
+[PASS] ~ normalized to space in math output
+[PASS] escaped accent command \~{a} not confused with active ~
+Active-character validation passed.
+
+STDERR:
+
+
+CMD: perl validate_project.pl
+EXIT: 0
+STDOUT:
+Wrote:
+  main.filtered.tex
+  main.txt
+  main.mat
+[PASS] project-local config works
+
+STDERR:

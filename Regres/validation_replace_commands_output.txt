@@ -1,0 +1,22 @@
+Wrote:
+  test_replace_commands.filtered.tex
+  test_replace_commands.txt
+  test_replace_commands.mat
+[PASS] \quad removed
+[PASS] \qquad removed
+[PASS] \, removed
+[PASS] \: removed
+[PASS] \; removed
+[PASS] \! removed
+[PASS] \quad became whitespace in text
+[PASS] \qquad became extra whitespace in text
+[PASS] \quad became whitespace in math
+[PASS] \qquad became extra whitespace in math
+[PASS] \quad became whitespace in display math
+[PASS] \qquad became extra whitespace in display math
+[PASS] \textbf inside math routed to txt
+[PASS] \textbf content not kept in mat
+[PASS] surrounding math preserved
+All replacement-command checks passed.
+
+STDERR:

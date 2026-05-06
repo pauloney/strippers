@@ -1,0 +1,37 @@
+{
+  "_comment": "User environment override file for texsoup_extract.py",
+  "_usage":   "python3 texsoup_extract.py paper.tex --env-table my_environments.json",
+
+  "_actions": {
+    "skip":        "Remove environment and ALL its contents",
+    "body":        "Remove \\begin/\\end tags, keep body text",
+    "body+para":   "Keep body, add paragraph breaks before and after",
+    "display_math":"Treat body as display math",
+    "inline_math": "Treat body as inline math",
+    "marker:[X]":  "Replace entire environment with [X]"
+  },
+
+  "_examples_explained": {
+    "\\begin{mytheorem}...\\end{mytheorem}":   "body+para  ->  keep body with spacing",
+    "\\begin{mycode}...\\end{mycode}":          "skip       ->  remove entirely",
+    "\\begin{mynote}...\\end{mynote}":          "body       ->  keep body inline",
+    "\\begin{myhighlight}...\\end{}":           "body+para  ->  keep with spacing"
+  },
+
+  "_instructions": [
+    "1. Remove the _comment, _usage, _actions, _examples_explained, and _instructions",
+    "   blocks before using.",
+    "2. The key is the environment name WITHOUT \\begin or \\end.",
+    "3. Supply this file with:  --env-table my_environments.json"
+  ],
+
+  "nomenclature":     "skip",
+  "mynomenclature":   "skip",
+
+  "_your_environments_below": "----",
+
+  "mytheorem":        "body+para",
+  "mylemma":          "body+para",
+  "mycode":           "skip",
+  "mynote":           "body"
+}
