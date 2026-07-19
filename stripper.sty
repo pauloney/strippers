@@ -1,0 +1,68 @@
+%% stripper.sty  (text-only phase)  VERSION 4
+%% ================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{stripper}[2025/01/01 v0.4 LuaLaTeX text stripper]
+
+\RequirePackage{ifluatex}
+\ifluatex\else
+  \PackageError{stripper}{This package requires LuaLaTeX}\relax
+  \endinput
+\fi
+
+%% ---- Option defaults -------------------------------------------------------
+\newcommand\stripperFormat{all}
+\newcommand\stripperDefaultLang{en}
+
+%% ---- Option parsing --------------------------------------------------------
+\DeclareOption*{%
+  \expandafter\stripper@parseoption\CurrentOption\@nil
+}
+\def\stripper@parseoption#1=#2\@nil{%
+  \def\stripper@key{#1}%
+  \ifx\stripper@key\stripper@keyFormat
+    \renewcommand\stripperFormat{#2}%
+  \else\ifx\stripper@key\stripper@keyLang
+    \renewcommand\stripperDefaultLang{#2}%
+  \else
+    \PackageWarning{stripper}{Unknown option: #1}%
+  \fi\fi
+}
+\def\stripper@keyFormat{format}
+\def\stripper@keyLang{default-lang}
+\ProcessOptions\relax
+
+%% ---- Load Lua module -------------------------------------------------------
+\directlua{stripper = require('stripper')}
+
+%% ---- Initialise at \begin{document} ---------------------------------------
+\AtBeginDocument{%
+  %% Polyglossia: patch \selectlanguage to track the active language.
+  %% Every named language environment (\begin{french} etc.) expands to
+  %% \begin{otherlanguage}{french} which calls \selectlanguage, so this
+  %% single patch covers all Polyglossia language switches without needing
+  %% to list any language by name.
+  %% \apptocmd appends to the replacement text directly, avoiding the
+  %% LaTeX3 hook machinery that confuses Babel's \selectlanguage.
+  %% Under Babel this patch is NOT installed: Babel tracks language via
+  %% per-glyph node attributes (Babel.attr_locale) which is more reliable.
+  \@ifpackageloaded{polyglossia}{%
+    \directlua{stripper.setup_polyglossia()}%
+    \apptocmd{\selectlanguage}{%
+      \edef\stripper@langname{\languagename}%
+      \directlua{stripper.xpg_set_lang("\stripper@langname")}%
+    }{}{\PackageWarning{stripper}{Could not patch \string\selectlanguage}}%
+  }{}%
+  \directlua{stripper.register_all_langs()}%
+  \directlua{
+    stripper.init({
+      format       = token.get_macro('stripperFormat'),
+      default_lang = token.get_macro('stripperDefaultLang'),
+      jobname      = tex.jobname,
+    })
+  }%
+}
+
+%% ---- Write output files at \end{document} ---------------------------------
+\AtEndDocument{%
+  \directlua{stripper.finish()}%
+}
